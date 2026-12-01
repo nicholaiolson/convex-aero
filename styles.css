@@ -1,0 +1,182 @@
+:root {
+  color-scheme: light;
+  --ink: #172e42;
+  --quiet: #46596b;
+  --line: #d4dee6;
+  --pale: #edf3f7;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+p { margin: 0; line-height: 1.65; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+h1, h2, h3 { margin: 0; }
+
+.wrap {
+  width: min(100% - 3rem, 68rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  inset: 0.75rem auto auto 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: none; }
+
+.masthead {
+  position: relative;
+  isolation: isolate;
+  background: #122a3f;
+  color: #fff;
+}
+
+.masthead-photo, .masthead::after {
+  position: absolute;
+  inset: 0;
+}
+
+.masthead-photo { z-index: -2; }
+.masthead-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+.masthead::after {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(180deg, rgba(9, 30, 49, .77), rgba(12, 35, 52, .60) 58%, rgba(9, 25, 36, .76));
+}
+
+.site-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.25rem;
+  min-height: 5rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .35);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.075em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wordmark span { color: #b9dff6; }
+
+.site-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(0.875rem, 3vw, 2rem);
+}
+
+.site-bar nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: .9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-bar nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+
+.masthead-content {
+  padding-block: clamp(5.25rem, 9.5vw, 9.25rem) clamp(5.25rem, 10vw, 9.75rem);
+  text-align: center;
+}
+.masthead h1 {
+  font-size: clamp(2.875rem, 9vw, 6.25rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+.masthead-content p {
+  margin-top: 0.875rem;
+  font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3rem;
+  margin-top: 1.5rem;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.button-light { background: #fff; color: var(--ink); }
+.button-light:hover { background: #dceef9; }
+.button-light:focus-visible { outline-color: #fff; }
+.button-dark { background: var(--ink); color: #fff; }
+.button-dark:hover { background: #294d68; }
+.button-dark:focus-visible { outline-color: var(--ink); }
+
+.services, .section-split { padding-block: clamp(2.75rem, 6vw, 5rem); }
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+h3 { font-size: 1.125rem; line-height: 1.35; }
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  margin: 1.625rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.service-list li { border-top: 1px solid var(--line); padding-top: 1rem; }
+.service-list p { margin-top: 0.4rem; color: var(--quiet); }
+
+.about { background: var(--pale); }
+.section-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.1rem 2rem;
+}
+.section-split p { max-width: 57ch; color: var(--quiet); }
+
+.site-footer { border-top: 1px solid var(--line); }
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 5rem;
+  padding-block: .8rem;
+  color: var(--quiet);
+  font-size: .9375rem;
+}
+.footer-inner a { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: .2em; }
+
+@media (max-width: 45rem) {
+  .service-list, .section-split { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 34rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .site-bar { flex-wrap: wrap; padding-top: 0.65rem; }
+  .masthead-photo img { object-position: 51% center; }
+}
