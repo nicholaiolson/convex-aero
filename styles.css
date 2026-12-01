@@ -16,15 +16,6 @@ a { color: inherit; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 h1, h2, h3 { margin: 0; }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .wrap {
   width: min(100% - 3rem, 68rem);
   margin-inline: auto;
@@ -94,49 +85,13 @@ h1, h2, h3 { margin: 0; }
   text-align: center;
 }
 .masthead-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(0.65rem, 1.25vw, 1.25rem);
+  width: min(100%, 46rem);
+  margin-inline: auto;
 }
-.masthead-emblem {
-  display: block;
-  flex: none;
-  width: clamp(4.5rem, 9vw, 7.125rem);
+.masthead-logo picture, .masthead-logo img { display: block; }
+.masthead-logo img {
+  width: 100%;
   height: auto;
-}
-.masthead-name {
-  display: flex;
-  flex: 0 1 38rem;
-  align-items: center;
-  gap: clamp(0.5rem, 1.45vw, 1.25rem);
-  min-width: 0;
-}
-
-/* Each window frames the original lettering in the 1024px square logo. */
-.masthead-word {
-  aspect-ratio: var(--crop-width) / var(--crop-height);
-  background-image: url('convex-wordmark-source.png');
-  background-repeat: no-repeat;
-  background-size: calc(102400% / var(--crop-width)) calc(102400% / var(--crop-height));
-  background-position: calc(100% * var(--crop-x) / (1024 - var(--crop-width)))
-    calc(100% * var(--crop-y) / (1024 - var(--crop-height)));
-  filter: grayscale(1) brightness(1.65) contrast(5);
-  mix-blend-mode: screen;
-}
-.masthead-word-convex {
-  --crop-x: 72;
-  --crop-y: 633;
-  --crop-width: 866;
-  --crop-height: 139;
-  flex: 0 1 43%;
-}
-.masthead-word-aerospace {
-  --crop-x: 144;
-  --crop-y: 812;
-  --crop-width: 747;
-  --crop-height: 62;
-  flex: 1;
 }
 .masthead-services {
   display: flex;
@@ -205,14 +160,22 @@ h3 { font-size: 1.125rem; line-height: 1.35; }
 
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner {
-  display: flex;
-  align-items: center;
-  min-height: 5rem;
-  padding-block: .8rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding-block: 1rem 1.5rem;
   color: var(--quiet);
   font-size: .9375rem;
+  text-align: center;
 }
-.footer-inner a { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: .2em; }
+.footer-inner a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
 
 @media (max-width: 45rem) {
   .service-list, .section-split { grid-template-columns: 1fr; }
@@ -229,14 +192,7 @@ h3 { font-size: 1.125rem; line-height: 1.35; }
   }
   .site-nav a { font-size: 0.8125rem; }
   .masthead-content { padding-block: clamp(4.75rem, 16vw, 7.5rem); }
-  .masthead-emblem { width: clamp(4.25rem, 21vw, 7.75rem); }
-  .masthead-name {
-    flex: 0 1 min(58%, 18rem);
-    flex-direction: column;
-    gap: clamp(0.4rem, 1.25vw, 0.75rem);
-  }
-  .masthead-word { flex: none; width: 100%; }
-  .masthead-word-aerospace { width: 86.3%; }
+  .masthead-logo { width: min(92%, 24rem); }
 }
 
 @media (max-width: 34rem) {
