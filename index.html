@@ -12,21 +12,25 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead" id="home">
     <picture class="masthead-photo">
-      <source media="(max-width: 720px)" srcset="hero-800.jpg">
+      <source media="(max-width: 768px)" srcset="hero-800.jpg">
       <img src="hero-1800.jpg" alt="" fetchpriority="high">
     </picture>
-    <div class="site-bar wrap">
-      <a class="wordmark" href="#home">Convex <span>Aerospace</span></a>
-      <nav aria-label="Main navigation">
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
+    <nav class="site-nav wrap" aria-label="Main navigation">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
     <div class="masthead-content wrap">
-      <h1>Convex Aerospace</h1>
-      <p>Aircraft engineering consulting</p>
-      <a class="button button-light" href="#contact">Discuss your project</a>
+      <h1 class="masthead-logo">
+        <img class="masthead-emblem" src="convex-emblem-white.png" alt="" width="384" height="283">
+        <span class="masthead-name"><span>Convex</span> <span>Aerospace</span></span>
+      </h1>
+      <p class="masthead-services">
+        <span>Loads · Dynamics</span>
+        <span class="service-separator" aria-hidden="true">·</span>
+        <span>Mass Properties · FAA Loads DER</span>
+      </p>
     </div>
   </header>
 
