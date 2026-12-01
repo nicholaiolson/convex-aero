@@ -134,7 +134,7 @@ h3 { font-size: 1.125rem; line-height: 1.35; }
   padding: 0;
   list-style: none;
 }
-.services-intro { max-width: 62ch; margin-top: 0.875rem; color: var(--quiet); }
+.services-intro { margin-top: 0.875rem; color: var(--quiet); }
 .service-list > li { border-top: 1px solid var(--line); padding-top: 1rem; }
 .service-details { margin-top: 0.65rem; padding-inline-start: 1.15rem; color: var(--quiet); line-height: 1.55; }
 .service-details li + li { margin-top: 0.4rem; }
