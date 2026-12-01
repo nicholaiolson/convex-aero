@@ -103,9 +103,10 @@ h1, h2, h3 { margin: 0; }
   text-align: center;
 }
 .masthead h1 {
-  font-size: clamp(2.875rem, 9vw, 6.25rem);
+  font-size: clamp(2.25rem, 8vw, 6.25rem);
   line-height: 1.04;
   letter-spacing: -.055em;
+  text-wrap: balance;
 }
 .masthead-content p {
   margin-top: 0.875rem;
@@ -146,8 +147,10 @@ h3 { font-size: 1.125rem; line-height: 1.35; }
   padding: 0;
   list-style: none;
 }
-.service-list li { border-top: 1px solid var(--line); padding-top: 1rem; }
-.service-list p { margin-top: 0.4rem; color: var(--quiet); }
+.services-intro { max-width: 62ch; margin-top: 0.875rem; color: var(--quiet); }
+.service-list > li { border-top: 1px solid var(--line); padding-top: 1rem; }
+.service-details { margin-top: 0.65rem; padding-inline-start: 1.15rem; color: var(--quiet); line-height: 1.55; }
+.service-details li + li { margin-top: 0.4rem; }
 
 .about { background: var(--pale); }
 .section-split {
@@ -156,14 +159,22 @@ h3 { font-size: 1.125rem; line-height: 1.35; }
   gap: 1.1rem 2rem;
 }
 .section-split p { max-width: 57ch; color: var(--quiet); }
+.section-copy > * + * { margin-top: 1rem; }
+.contact-details { display: grid; justify-items: start; font-style: normal; }
+.contact-details strong { margin-bottom: 0.25rem; }
+.contact-details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-underline-offset: 0.2em;
+}
 
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner {
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0 1rem;
   min-height: 5rem;
   padding-block: .8rem;
   color: var(--quiet);
