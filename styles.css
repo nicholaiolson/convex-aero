@@ -38,7 +38,7 @@ h1, h2, h3 { margin: 0; }
   color: #fff;
 }
 
-.masthead-photo, .masthead-video, .masthead::after {
+.masthead-photo, .masthead-photo img, .masthead-video, .masthead::after {
   position: absolute;
   inset: 0;
 }
@@ -54,20 +54,6 @@ h1, h2, h3 { margin: 0; }
 
 .masthead-video { z-index: -2; visibility: hidden; }
 .masthead-video.is-visible { visibility: visible; }
-.masthead-video-control {
-  position: absolute;
-  inset: auto .625rem .625rem auto;
-  min-height: 2.75rem;
-  padding-inline: .75rem;
-  border: 1px solid rgba(255, 255, 255, .55);
-  border-radius: .25rem;
-  color: inherit;
-  background: rgba(18, 42, 63, .85);
-  font: inherit;
-  font-size: .8125rem;
-  cursor: pointer;
-}
-.masthead-video-control:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
 .masthead::after {
   z-index: -1;
@@ -198,12 +184,19 @@ h3 { font-size: 1.125rem; line-height: 1.35; }
   .service-list, .section-split { grid-template-columns: 1fr; }
 }
 
-@media (min-width: 100rem) {
-  .masthead-video { object-position: center 36%; }
+@media (width > 768px) and (prefers-reduced-motion: no-preference) {
+  .masthead-photo img, .masthead-video { object-position: center 64%; }
+}
+
+@media (min-width: 90rem) and (prefers-reduced-motion: no-preference) {
+  .masthead-photo img, .masthead-video { object-position: center calc(28% - 4.25rem); }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .masthead-photo img, .masthead-video { top: auto; height: calc(100% + 1.5rem); clip-path: inset(1.5rem 0 0); }
 }
 
 @media (max-width: 768px) {
-  .masthead-video { top: auto; height: calc(100% + 1.5rem); clip-path: inset(1.5rem 0 0); }
   .site-nav {
     position: relative;
     justify-content: center;

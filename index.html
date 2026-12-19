@@ -7,15 +7,16 @@
   <meta name="theme-color" content="#122a3f">
   <title>Convex Aerospace | Aircraft Engineering Consulting</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="hero-video.js"></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script defer src="hero-video.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead" id="home">
     <picture class="masthead-photo">
-      <source media="(max-width: 768px)" srcset="hero-800.jpg">
-      <img src="hero-1800.jpg" alt="" fetchpriority="high">
+      <source media="(prefers-reduced-motion: reduce) and (max-width: 768px)" srcset="hero-800.jpg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="hero-1800.jpg">
+      <img src="hero-takeoff-poster.jpg" alt="" fetchpriority="high">
     </picture>
     <video class="masthead-video" data-src="hero-takeoff.mp4" muted playsinline preload="none" aria-hidden="true"></video>
     <nav class="site-nav wrap" aria-label="Main navigation">
@@ -36,7 +37,6 @@
         <span>Mass Properties · Certification</span>
       </p>
     </div>
-    <button class="masthead-video-control" type="button" hidden>Pause video</button>
   </header>
 
   <main id="main">
